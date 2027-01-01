@@ -1,0 +1,73 @@
+CONTROLLED DECISION TREE MODEL IMPROVEMENT REPORT
+============================================================================================
+Search methodology:
+- Existing 80:20 split; random_state=42.
+- Training rows only: 5,922.
+- Held-out test rows: 1,481.
+- Complete preprocessing-and-estimator pipeline.
+- 5-fold cross-validation.
+- Scoring: neg_root_mean_squared_error.
+- Preprocessing fitted independently within each training fold.
+- Test set used only once after hyperparameter selection.
+
+Parameter grid:
+  - max_depth: [4, 8, 12, None]
+  - min_samples_split: [2, 10]
+  - min_samples_leaf: [1, 5]
+  - max_features: [None, 'sqrt']
+Combinations evaluated: 32.
+
+Selected parameters:
+- max_depth: 8
+- max_features: None
+- min_samples_leaf: 5
+- min_samples_split: 2
+Best cross-validation RMSE: 0.428179.
+
+Cross-validation summary:
+ rank_test_rmse max_depth  min_samples_split  min_samples_leaf max_features  mean_test_rmse  std_test_rmse  mean_train_rmse
+              1         8                  2                 5          nan        0.428179       0.013985         0.386981
+              1         8                 10                 5          nan        0.428179       0.013985         0.386981
+              3         8                 10                 1          nan        0.430129       0.013826         0.384037
+              4         8                  2                 1          nan        0.431388       0.011405         0.381783
+              5        12                  2                 5          nan        0.433026       0.015476         0.348822
+              5        12                 10                 5          nan        0.433026       0.015476         0.348822
+              7        12                 10                 1          nan        0.433755       0.014050         0.339347
+              8        12                  2                 1          nan        0.438398       0.013051         0.328953
+              9         4                 10                 5          nan        0.439345       0.014077         0.432307
+              9         4                  2                 5          nan        0.439345       0.014077         0.432307
+             11         4                 10                 1          nan        0.439673       0.014201         0.431969
+             12         4                  2                 1          nan        0.439803       0.014080         0.431852
+             13      None                  2                 5         sqrt        0.450770       0.012407         0.438819
+             13      None                 10                 5         sqrt        0.450770       0.012407         0.438819
+             15      None                 10                 1         sqrt        0.454803       0.013763         0.275117
+             16      None                 10                 5          nan        0.455254       0.012942         0.280816
+             16      None                  2                 5          nan        0.455254       0.012942         0.280816
+             18        12                  2                 1         sqrt        0.459423       0.013819         0.440000
+             19        12                  2                 5         sqrt        0.462564       0.007477         0.457092
+             19        12                 10                 5         sqrt        0.462564       0.007477         0.457092
+
+Train/test comparison:
+| Model | Train RMSE | Train R2 | Test RMSE | Test R2 |
+| --- | ---: | ---: | ---: | ---: |
+| Original Decision Tree | 0.002055 | 0.999986 | 0.505660 | 0.173268 |
+| Tuned Decision Tree | 0.385537 | 0.510693 | 0.408716 | 0.459880 |
+
+Final test metric comparison:
+| Model | MSE | RMSE | MAE | R2 |
+| --- | ---: | ---: | ---: | ---: |
+| Original Decision Tree | 0.255692 | 0.505660 | 0.385820 | 0.173268 |
+| Tuned Decision Tree | 0.167049 | 0.408716 | 0.318506 | 0.459880 |
+| Linear Regression | 0.162963 | 0.403687 | 0.313824 | 0.473090 |
+| Dummy Mean | 0.309297 | 0.556145 | 0.455175 | -0.000053 |
+
+Overfitting assessment:
+The RMSE train/test gap decreased from 0.503605 to 0.023179, consistent with reduced overfitting.
+Tuned test RMSE improved by 0.096944 rating points versus the original Decision Tree.
+
+Practical comparison:
+Tuned Decision Tree test RMSE=0.408716; Linear Regression test RMSE=0.403687; Dummy Mean test RMSE=0.556145.
+The tuned model does not have a lower test RMSE than Linear Regression on this held-out split.
+No claim beyond the actual held-out measurements is made.
+No further tuning or test-set-driven feature selection was performed.
+

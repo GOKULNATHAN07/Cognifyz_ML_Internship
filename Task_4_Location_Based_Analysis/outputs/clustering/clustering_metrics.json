@@ -1,0 +1,424 @@
+{
+  "earth_radius_km": 6371.0088,
+  "distance_metric": "haversine",
+  "coordinate_unit": "latitude/longitude in radians",
+  "selected_eps_km": 1.0,
+  "selected_eps_radians": 0.00015696101377226163,
+  "selected_min_samples": 20,
+  "parameter_selection": "eps=1.0 km is close to the 75th percentile of the 20-neighbor k-distance (1.026 km) and distinguishes dense local regions without the broader 1.5 km setting. min_samples=20 requires 20 nearby restaurants to support a dense region.",
+  "k_distance_analysis": {
+    "k_distance_percentiles_km": {
+      "25": 0.2294196804323042,
+      "50": 0.5107401027802408,
+      "75": 1.0258539090954053,
+      "90": 17.474489112658272,
+      "95": 71.74552079218364
+    },
+    "candidate_parameters": [
+      {
+        "eps_km": 0.5,
+        "min_samples": 10,
+        "cluster_count": 123,
+        "noise_count": 2285,
+        "noise_percentage": 25.24304021210782,
+        "largest_cluster_size": 940,
+        "smallest_cluster_size": 6
+      },
+      {
+        "eps_km": 0.5,
+        "min_samples": 20,
+        "cluster_count": 78,
+        "noise_count": 3646,
+        "noise_percentage": 40.27839151568714,
+        "largest_cluster_size": 527,
+        "smallest_cluster_size": 11
+      },
+      {
+        "eps_km": 0.5,
+        "min_samples": 50,
+        "cluster_count": 28,
+        "noise_count": 6566,
+        "noise_percentage": 72.53645603181617,
+        "largest_cluster_size": 198,
+        "smallest_cluster_size": 45
+      },
+      {
+        "eps_km": 1.0,
+        "min_samples": 10,
+        "cluster_count": 40,
+        "noise_count": 1419,
+        "noise_percentage": 15.676093680954487,
+        "largest_cluster_size": 2503,
+        "smallest_cluster_size": 10
+      },
+      {
+        "eps_km": 1.0,
+        "min_samples": 20,
+        "cluster_count": 26,
+        "noise_count": 1835,
+        "noise_percentage": 20.271763146266018,
+        "largest_cluster_size": 1620,
+        "smallest_cluster_size": 20
+      },
+      {
+        "eps_km": 1.0,
+        "min_samples": 50,
+        "cluster_count": 23,
+        "noise_count": 3155,
+        "noise_percentage": 34.854175872735304,
+        "largest_cluster_size": 1417,
+        "smallest_cluster_size": 24
+      },
+      {
+        "eps_km": 1.5,
+        "min_samples": 10,
+        "cluster_count": 40,
+        "noise_count": 1193,
+        "noise_percentage": 13.179407865665047,
+        "largest_cluster_size": 4238,
+        "smallest_cluster_size": 10
+      },
+      {
+        "eps_km": 1.5,
+        "min_samples": 20,
+        "cluster_count": 11,
+        "noise_count": 1602,
+        "noise_percentage": 17.697746354396816,
+        "largest_cluster_size": 4209,
+        "smallest_cluster_size": 20
+      },
+      {
+        "eps_km": 1.5,
+        "min_samples": 50,
+        "cluster_count": 10,
+        "noise_count": 2112,
+        "noise_percentage": 23.331860362350863,
+        "largest_cluster_size": 3246,
+        "smallest_cluster_size": 50
+      }
+    ]
+  },
+  "total_valid_records": 9052,
+  "cluster_count": 26,
+  "noise_count": 1835,
+  "noise_percentage": 20.271763146266018,
+  "largest_cluster_size": 1620,
+  "smallest_non_noise_cluster_size": 20,
+  "cluster_sizes": {
+    "0": 29,
+    "1": 48,
+    "2": 23,
+    "3": 35,
+    "4": 39,
+    "5": 1549,
+    "6": 52,
+    "7": 948,
+    "8": 42,
+    "9": 1620,
+    "10": 101,
+    "11": 715,
+    "12": 60,
+    "13": 732,
+    "14": 520,
+    "15": 82,
+    "16": 217,
+    "17": 68,
+    "18": 38,
+    "19": 20,
+    "20": 48,
+    "21": 42,
+    "22": 57,
+    "23": 24,
+    "24": 49,
+    "25": 59
+  },
+  "cluster_city_distribution": [
+    {
+      "Cluster_Label": 0,
+      "City": "Faridabad",
+      "Restaurant_Count": 24
+    },
+    {
+      "Cluster_Label": 0,
+      "City": "New Delhi",
+      "Restaurant_Count": 5
+    },
+    {
+      "Cluster_Label": 1,
+      "City": "Faridabad",
+      "Restaurant_Count": 48
+    },
+    {
+      "Cluster_Label": 2,
+      "City": "Faridabad",
+      "Restaurant_Count": 23
+    },
+    {
+      "Cluster_Label": 3,
+      "City": "Faridabad",
+      "Restaurant_Count": 35
+    },
+    {
+      "Cluster_Label": 4,
+      "City": "Faridabad",
+      "Restaurant_Count": 39
+    },
+    {
+      "Cluster_Label": 5,
+      "City": "Noida",
+      "Restaurant_Count": 831
+    },
+    {
+      "Cluster_Label": 5,
+      "City": "New Delhi",
+      "Restaurant_Count": 693
+    },
+    {
+      "Cluster_Label": 5,
+      "City": "Ghaziabad",
+      "Restaurant_Count": 25
+    },
+    {
+      "Cluster_Label": 6,
+      "City": "Gurgaon",
+      "Restaurant_Count": 52
+    },
+    {
+      "Cluster_Label": 7,
+      "City": "Gurgaon",
+      "Restaurant_Count": 946
+    },
+    {
+      "Cluster_Label": 7,
+      "City": "New Delhi",
+      "Restaurant_Count": 2
+    },
+    {
+      "Cluster_Label": 8,
+      "City": "Gurgaon",
+      "Restaurant_Count": 42
+    },
+    {
+      "Cluster_Label": 9,
+      "City": "New Delhi",
+      "Restaurant_Count": 1620
+    },
+    {
+      "Cluster_Label": 10,
+      "City": "New Delhi",
+      "Restaurant_Count": 101
+    },
+    {
+      "Cluster_Label": 11,
+      "City": "New Delhi",
+      "Restaurant_Count": 715
+    },
+    {
+      "Cluster_Label": 12,
+      "City": "New Delhi",
+      "Restaurant_Count": 60
+    },
+    {
+      "Cluster_Label": 13,
+      "City": "New Delhi",
+      "Restaurant_Count": 732
+    },
+    {
+      "Cluster_Label": 14,
+      "City": "New Delhi",
+      "Restaurant_Count": 519
+    },
+    {
+      "Cluster_Label": 14,
+      "City": "Noida",
+      "Restaurant_Count": 1
+    },
+    {
+      "Cluster_Label": 15,
+      "City": "New Delhi",
+      "Restaurant_Count": 82
+    },
+    {
+      "Cluster_Label": 16,
+      "City": "New Delhi",
+      "Restaurant_Count": 217
+    },
+    {
+      "Cluster_Label": 17,
+      "City": "New Delhi",
+      "Restaurant_Count": 68
+    },
+    {
+      "Cluster_Label": 18,
+      "City": "New Delhi",
+      "Restaurant_Count": 38
+    },
+    {
+      "Cluster_Label": 19,
+      "City": "New Delhi",
+      "Restaurant_Count": 20
+    },
+    {
+      "Cluster_Label": 20,
+      "City": "New Delhi",
+      "Restaurant_Count": 48
+    },
+    {
+      "Cluster_Label": 21,
+      "City": "New Delhi",
+      "Restaurant_Count": 42
+    },
+    {
+      "Cluster_Label": 22,
+      "City": "New Delhi",
+      "Restaurant_Count": 57
+    },
+    {
+      "Cluster_Label": 23,
+      "City": "New Delhi",
+      "Restaurant_Count": 24
+    },
+    {
+      "Cluster_Label": 24,
+      "City": "Noida",
+      "Restaurant_Count": 49
+    },
+    {
+      "Cluster_Label": 25,
+      "City": "Noida",
+      "Restaurant_Count": 59
+    }
+  ],
+  "cluster_country_distribution": [
+    {
+      "Cluster_Label": 0,
+      "Country Code": 1,
+      "Restaurant_Count": 29
+    },
+    {
+      "Cluster_Label": 1,
+      "Country Code": 1,
+      "Restaurant_Count": 48
+    },
+    {
+      "Cluster_Label": 2,
+      "Country Code": 1,
+      "Restaurant_Count": 23
+    },
+    {
+      "Cluster_Label": 3,
+      "Country Code": 1,
+      "Restaurant_Count": 35
+    },
+    {
+      "Cluster_Label": 4,
+      "Country Code": 1,
+      "Restaurant_Count": 39
+    },
+    {
+      "Cluster_Label": 5,
+      "Country Code": 1,
+      "Restaurant_Count": 1549
+    },
+    {
+      "Cluster_Label": 6,
+      "Country Code": 1,
+      "Restaurant_Count": 52
+    },
+    {
+      "Cluster_Label": 7,
+      "Country Code": 1,
+      "Restaurant_Count": 948
+    },
+    {
+      "Cluster_Label": 8,
+      "Country Code": 1,
+      "Restaurant_Count": 42
+    },
+    {
+      "Cluster_Label": 9,
+      "Country Code": 1,
+      "Restaurant_Count": 1620
+    },
+    {
+      "Cluster_Label": 10,
+      "Country Code": 1,
+      "Restaurant_Count": 101
+    },
+    {
+      "Cluster_Label": 11,
+      "Country Code": 1,
+      "Restaurant_Count": 715
+    },
+    {
+      "Cluster_Label": 12,
+      "Country Code": 1,
+      "Restaurant_Count": 60
+    },
+    {
+      "Cluster_Label": 13,
+      "Country Code": 1,
+      "Restaurant_Count": 732
+    },
+    {
+      "Cluster_Label": 14,
+      "Country Code": 1,
+      "Restaurant_Count": 520
+    },
+    {
+      "Cluster_Label": 15,
+      "Country Code": 1,
+      "Restaurant_Count": 82
+    },
+    {
+      "Cluster_Label": 16,
+      "Country Code": 1,
+      "Restaurant_Count": 217
+    },
+    {
+      "Cluster_Label": 17,
+      "Country Code": 1,
+      "Restaurant_Count": 68
+    },
+    {
+      "Cluster_Label": 18,
+      "Country Code": 1,
+      "Restaurant_Count": 38
+    },
+    {
+      "Cluster_Label": 19,
+      "Country Code": 1,
+      "Restaurant_Count": 20
+    },
+    {
+      "Cluster_Label": 20,
+      "Country Code": 1,
+      "Restaurant_Count": 48
+    },
+    {
+      "Cluster_Label": 21,
+      "Country Code": 1,
+      "Restaurant_Count": 42
+    },
+    {
+      "Cluster_Label": 22,
+      "Country Code": 1,
+      "Restaurant_Count": 57
+    },
+    {
+      "Cluster_Label": 23,
+      "Country Code": 1,
+      "Restaurant_Count": 24
+    },
+    {
+      "Cluster_Label": 24,
+      "Country Code": 1,
+      "Restaurant_Count": 49
+    },
+    {
+      "Cluster_Label": 25,
+      "Country Code": 1,
+      "Restaurant_Count": 59
+    }
+  ]
+}

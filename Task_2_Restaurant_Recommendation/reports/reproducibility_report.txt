@@ -1,0 +1,68 @@
+COGNIFYZ TASK 2 - REPRODUCIBILITY REPORT
+
+PROJECT ROOT
+D:\Cognifyz_ML_Internship\Task_2_Restaurant_Recommendation
+
+DATASET CHECK
+File: data/raw/Dataset .csv
+Expected SHA-256:
+A6DD60A62021BF7E227A7998EB242B40E11B1919C0EB7D4039B1893C541BF33D
+Verified SHA-256:
+A6DD60A62021BF7E227A7998EB242B40E11B1919C0EB7D4039B1893C541BF33D
+Dimensions: 9,551 rows x 21 columns
+The raw file was not modified.
+
+PROCESSED ARTIFACT CHECK
+data/processed/restaurants_processed.csv: 9,551 rows; 9,551 unique Restaurant IDs.
+data/processed/cuisine_features.csv: 9,551 rows; Restaurant IDs align in order
+with the processed restaurant dataset. The file contains 145 binary cuisine
+feature columns plus the Restaurant ID join key.
+
+DEPENDENCIES
+requirements.txt contains exactly:
+pandas
+numpy
+scikit-learn
+matplotlib
+
+No packages were installed or upgraded for this project audit.
+
+ENVIRONMENT
+Validation used the existing interpreter:
+D:\Cognifyz_ML_Internship\Task_1_Rating_Prediction\.venv\Scripts\python.exe
+No changes were made to that environment.
+
+REPRODUCIBLE COMMANDS
+Run from the Task_2_Restaurant_Recommendation directory:
+python -m unittest discover -s tests -v
+
+Run a recommendation:
+python -c "from src.recommender import RecommendationEngine; engine = RecommendationEngine.from_files(); result = engine.recommend(cuisine='Italian', price_range=2, city='New Delhi', limit=5); print(result.recommendations)"
+
+TECHNICAL VERIFICATION
+Python source compilation: run with
+python -m compileall -q src tests
+
+Automated tests: 25 passed (8 evaluation, 7 preprocessing, 10 recommender).
+Notebooks: all three .ipynb files were structurally validated and executed
+successfully. Jupyter emitted non-fatal Windows ZeroMQ/TCP transport warnings.
+Recommendation output: 25 result rows across five supported demonstration
+profiles plus one explicit no-match row for the unsupported profile.
+Evaluation profiles: 8; five recommendations requested per profile.
+Evaluation: 38 unique recommended restaurants / 9,551 catalogue restaurants =
+0.3979% profile-set coverage.
+
+TASK 1 PROTECTION
+No Task 1 files were written or edited during this work. The original source
+dataset remains present and its verified SHA-256 matches the approved value.
+The workspace has no Git repository metadata available for a diff-based audit.
+
+MODEL AND PACKAGE
+No trained model artifact is required. The source engine uses processed feature
+files. No .pkl or .joblib placeholder model was created.
+The final ZIP is produced only after the remaining Stage 8 archive checks pass.
+
+LIMITATIONS
+The evaluation is proxy-based because no user-interaction or ground-truth
+preference data exists. Precision, recall, NDCG, and real-world satisfaction
+are not measured.

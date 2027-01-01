@@ -1,0 +1,103 @@
+COGNIFYZ ML INTERNSHIP - TASK 1 REPRODUCIBILITY REPORT
+====================================================================
+
+Environment
+----------------------------------------------------------------------------------------------------
+- Python: 3.14.6
+- Platform: Windows
+- Virtual environment: .venv
+- numpy: 2.5.5
+- pandas: 3.1.1
+- matplotlib: 3.11.2
+- seaborn: 0.13.2
+- scikit-learn: 1.9.1
+- scipy: 1.18.1
+- jupyter: 1.1.1
+- notebook: 7.6.5
+- joblib: 1.6.0
+- IPython: 9.18.1
+
+Dataset reproducibility
+----------------------------------------------------------------------------------------------------
+- Raw dataset: data/raw/Dataset .csv
+- Raw SHA-256: A6DD60A62021BF7E227A7998EB242B40E11B1919C0EB7D4039B1893C541BF33D
+- Cleaned dataset: data/processed/cleaned_restaurants.csv
+- Cleaned SHA-256: 7B560726EE7A0220A98FB071AF9210AE5605FBD4B61C52E38CA8874BA0312F6A
+- Modelling dataset: data/processed/modelling_dataset.csv
+- Modelling SHA-256: E051031EB7490BD3CB2F24BBF03D5A02FFE4D41C0D8AC5887F45D0B6EB4A5592
+- Original shape: 9551 x 21
+- Cleaned shape: 9551 x 21
+- Modelling shape: 7403 x 13
+
+Split and leakage protections
+----------------------------------------------------------------------------------------------------
+- Train/test split: 80%/20%
+- random_state: 42
+- Training rows: 5922
+- Testing rows: 1481
+- Target: Aggregate rating
+- Target excluded from every predictor matrix
+- Leakage and approved unsuitable columns excluded in src/preprocessing.py
+  and src/data_cleaning.py
+
+Preprocessing reproducibility
+----------------------------------------------------------------------------------------------------
+- Numerical missing values: median imputation
+- Numerical Linear Regression values: StandardScaler
+- Categorical missing values: constant "Unknown"
+- Categorical features: one-hot encoding with unknown-category handling
+- Cuisines: multi-label cuisine multi-hot encoding
+- Preprocessing is embedded in complete sklearn pipelines
+- Preprocessing is fit only on training data
+- GridSearchCV uses only the training partition and 5-fold CV
+
+Model filenames
+----------------------------------------------------------------------------------------------------
+- models/linear_regression_pipeline.joblib
+- models/decision_tree_pipeline.joblib
+- models/dummy_mean_pipeline.joblib
+- models/decision_tree_tuned_candidate.joblib
+
+Source modules
+----------------------------------------------------------------------------------------------------
+- src/data_cleaning.py
+- src/preprocessing.py
+- src/model_training.py
+- src/model_evaluation.py
+- src/feature_analysis.py
+- src/model_improvement.py
+
+Notebook execution status
+----------------------------------------------------------------------------------------------------
+- notebooks/02_data_preprocessing.ipynb: code cells were executed in prior
+  Stage 6 validation, but the notebook file's saved execution counts/output
+  fields are not a guaranteed clean-environment notebook run.
+- notebooks/03_model_training_evaluation.ipynb: code cells were executed
+  in prior Stage 7 validation/reused against saved pipelines. The notebook
+  file currently does not represent a clean-environment nbconvert run.
+- No Stage 9 notebook was created because it was optional.
+
+How to reproduce project outputs
+----------------------------------------------------------------------------------------------------
+Windows PowerShell, from D:\Cognifyz_ML_Internship\Task_1_Rating_Prediction:
+
+1. Activate:
+   .\.venv\Scripts\Activate.ps1
+
+2. Cleaning:
+   python .\src\data_cleaning.py --overwrite
+
+3. Stage 7 training/evaluation:
+   python .\src\model_training.py --overwrite
+
+4. Stage 8 feature analysis and tuning:
+   python .\src\model_improvement.py --overwrite
+
+The --overwrite flags replace already generated Stage-specific outputs.
+Omit --overwrite for the scripts' built-in collision protection.
+
+Clean-environment status
+----------------------------------------------------------------------------------------------------
+A full clean-environment reinstall and end-to-end test in a new virtual
+environment was not performed. Therefore this is an environment and
+command reproduction guide, not a claim of a clean-environment run.

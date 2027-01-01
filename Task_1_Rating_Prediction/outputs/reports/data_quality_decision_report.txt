@@ -1,0 +1,160 @@
+TARGETED DATA QUALITY INVESTIGATION
+====================================================================================================
+Dataset: Dataset .csv
+Path: D:\Cognifyz_ML_Internship\Task_1_Rating_Prediction\data\raw\Dataset .csv
+Shape: 9551 rows x 21 columns
+DataFrame source-value fingerprint (SHA-256 of source bytes): a6dd60a62021bf7e227a7998eb242b40e11b1919c0eb7d4039b1893c541bf33d
+No source data was changed, cleaned, transformed, or removed.
+
+1. ZERO-RATING INVESTIGATION
+----------------------------------------------------------------------------------------------------
+Aggregate rating = 0: 2148 records (22.49%).
+Aggregate rating > 0: 7403 records (77.51%).
+Rating text = 'Not rated': 2148 records.
+Zero rating AND 'Not rated': 2148.
+Zero rating with another/missing Rating text: 0.
+Positive rating labeled 'Not rated': 0.
+Interpretation: All zero-valued targets are labeled 'Not rated', and no positive target has that label. In this dataset, zero is a sentinel for an unrated restaurant, not an observed numeric rating. Rows are retained unchanged.
+| Aggregate rating = 0 | Rating text | Record count |
+| --- | --- | --- |
+| 0 | 'Not rated' | 2148 |
+Representative zero-rating records:
+| Restaurant Name | City | Cuisines | Aggregate rating | Rating text | Votes |
+| --- | --- | --- | --- | --- | --- |
+| 'Sandubas Caf\ufffd\ufffd' | 'Bras\ufffd_lia' | 'Brazilian, Cafe' | 0.0 | 'Not rated' | 2 |
+| 'Quiosque Chopp Brahma' | 'Rio de Janeiro' | 'Bar Food, Brazilian' | 0.0 | 'Not rated' | 1 |
+| 'Cantinho da Gula' | 'S\ufffd\ufffdo Paulo' | 'Brazilian' | 0.0 | 'Not rated' | 0 |
+| 'Divino Fog\ufffd\ufffdo' | 'S\ufffd\ufffdo Paulo' | 'Brazilian, Mineira' | 0.0 | 'Not rated' | 2 |
+| 'Super Grill' | 'S\ufffd\ufffdo Paulo' | 'Brazilian' | 0.0 | 'Not rated' | 2 |
+| "Frick's Tap" | 'Davenport' | 'American, Bar Food, BBQ' | 0.0 | 'Not rated' | 2 |
+| 'Los Agaves' | 'Davenport' | 'Mexican' | 0.0 | 'Not rated' | 3 |
+| 'Nosh Mahal' | 'Pocatello' | 'Indian, Persian' | 0.0 | 'Not rated' | 1 |
+| 'Aggarwal Sweet Corner' | 'Faridabad' | 'Mithai' | 0.0 | 'Not rated' | 1 |
+| 'Kashyap Vaishno Dhaba' | 'Faridabad' | 'North Indian' | 0.0 | 'Not rated' | 3 |
+
+2. LEAKAGE AND TARGET RELATIONSHIPS
+----------------------------------------------------------------------------------------------------
+Rating text: 6 distinct labels across 33 observed target values.
+  Target values with >1 observed Rating text label: 0; maximum labels per target: 1.
+  Maximum target values mapped to one Rating text label: 10.
+  Distinct label count by target value: {0.0: 1, 1.8: 1, 1.9: 1, 2.0: 1, 2.1: 1, 2.2: 1, 2.3: 1, 2.4: 1, 2.5: 1, 2.6: 1, 2.7: 1, 2.8: 1, 2.9: 1, 3.0: 1, 3.1: 1, 3.2: 1, 3.3: 1, 3.4: 1, 3.5: 1, 3.6: 1, 3.7: 1, 3.8: 1, 3.9: 1, 4.0: 1, 4.1: 1, 4.2: 1, 4.3: 1, 4.4: 1, 4.5: 1, 4.6: 1, 4.7: 1, 4.8: 1, 4.9: 1}
+  Distinct target count by label: {'Average': 10, 'Excellent': 5, 'Good': 5, 'Not rated': 1, 'Poor': 7, 'Very Good': 5}
+Rating color: 6 distinct labels across 33 observed target values.
+  Target values with >1 observed Rating color label: 0; maximum labels per target: 1.
+  Maximum target values mapped to one Rating color label: 10.
+  Distinct label count by target value: {0.0: 1, 1.8: 1, 1.9: 1, 2.0: 1, 2.1: 1, 2.2: 1, 2.3: 1, 2.4: 1, 2.5: 1, 2.6: 1, 2.7: 1, 2.8: 1, 2.9: 1, 3.0: 1, 3.1: 1, 3.2: 1, 3.3: 1, 3.4: 1, 3.5: 1, 3.6: 1, 3.7: 1, 3.8: 1, 3.9: 1, 4.0: 1, 4.1: 1, 4.2: 1, 4.3: 1, 4.4: 1, 4.5: 1, 4.6: 1, 4.7: 1, 4.8: 1, 4.9: 1}
+  Distinct target count by label: {'Dark Green': 5, 'Green': 5, 'Orange': 10, 'Red': 7, 'White': 1, 'Yellow': 5}
+Observed label mapping supports treating Rating text and Rating color as post-outcome descriptors rather than predictors.
+Votes vs Aggregate rating (Pearson, all records): 0.3137.
+Votes vs Aggregate rating (Spearman, all records): 0.8462.
+Votes vs positive Aggregate rating only (Pearson): 0.4090.
+Votes vs positive Aggregate rating only (Spearman): 0.6821.
+Votes median / mean for zero-rating records: 0.00 / 0.87.
+Votes median / mean for positive-rating records: 60.00 / 202.19.
+Records with zero votes: 1094; with positive votes: 8457.
+Interpretation: correlation is descriptive, not causal. Votes may accrue after ratings and require a timestamp or product scenario to establish their availability; exclude for a prospective prediction unless pre-rating availability is demonstrated.
+Other leakage or suitability concerns: Aggregate rating is the target; Restaurant ID/name and high-cardinality location fields may memorize entities; Is delivering now is snapshot-dependent; Switch to order menu is constant. Cost, price range, and currency are related price descriptors, not observed direct rating labels.
+
+3. UNICODE / TEXT ENCODING INVESTIGATION
+----------------------------------------------------------------------------------------------------
+UTF-8 BOM present: True.
+Entire source byte stream decodes strictly as UTF-8: True.
+UTF-8 encodings of U+FFFD present in original bytes: 997.
+DataFrame cells affected: 428 across 7 columns.
+| Column | Affected records/cells | Distinct affected values | Representative values (escaped) |
+| --- | --- | --- | --- |
+| Restaurant Name | 103 | 92 | 'Caf\ufffd\ufffd Daniel Briand'; 'Pizza \ufffd\ufffd Bessa'; 'Sandubas Caf\ufffd\ufffd'; 'Tayp\ufffd\ufffd'; 'Manzu\ufffd\ufffd' |
+| City | 54 | 3 | 'Bras\ufffd_lia'; 'S\ufffd\ufffdo Paulo'; '\ufffd\ufffdstanbul' |
+| Address | 89 | 89 | 'SCLN, 208, Bloco A, Loja 30, Asa Norte, Bras\ufffd_lia'; 'SCLN 104, Bloco A, Loja 26, Asa Norte, Bras\ufffd_lia'; 'SCLN 210, Bloco D, Loja 36/48, Asa Norte, Bras\ufffd_lia'; 'CLN 110, Bloco D, Loja 28, Asa Norte, Bras\ufffd_lia'; 'SCS 214, Bloco C, Loja 40, Asa Sul, Bras\ufffd_lia' |
+| Locality | 34 | 23 | '\ufffdguas Claras'; 'Bras\ufffd_lia Shopping, Asa Norte'; 'ParkShopping, Guar\ufffd\ufffd I'; 'Pont\ufffd\ufffdo Lago Sul, Lago Sul'; 'G\ufffd\ufffdvea' |
+| Locality Verbose | 66 | 42 | 'Asa Norte, Bras\ufffd_lia'; 'Asa Sul, Bras\ufffd_lia'; '\ufffdguas Claras, Bras\ufffd_lia'; 'Bras\ufffd_lia Shopping, Asa Norte, Bras\ufffd_lia'; 'Lago Sul, Bras\ufffd_lia' |
+| Cuisines | 2 | 2 | 'Kebab, Turkish Pizza, D\ufffd_ner'; 'Desserts, B\ufffd_rek' |
+| Currency | 80 | 1 | 'Pounds(\ufffd\ufffd)' |
+Recoverability: the literal U+FFFD marker is present in the source CSV bytes and strict UTF-8 decoding succeeds. U+FFFD commonly marks a character already replaced during an earlier decode/encode step; the original character is not encoded in that marker and cannot be recovered from this CSV alone. It is not safe to substitute a different codec and guess. Consult an authoritative upstream copy to recover those characters. No replacements were made.
+Counts of common mojibake signatures in text columns: {'Ã': 0, 'Â': 0, 'â€': 0}. These counts alone do not establish whether any text can be reversed.
+
+4. AVERAGE COST FOR TWO INVESTIGATION
+----------------------------------------------------------------------------------------------------
+Minimum: 0.00; maximum: 800,000.00; mean: 1,199.21; median: 400.00.
+Percentiles (values remain in the dataset's native, mixed currency units):
+P50=400.00, P75=700.00, P90=1,200.00, P95=1,700.00, P99=3,400.00, P99.5=4,500.00, P99.9=200,000.00
+Zero cost records: 18; negative cost records: 0.
+Overall Tukey high-outlier reference (Q3 + 1.5*IQR): 1,375.00; records above: 853. This is a screening rule, not a validity judgment.
+Twenty highest records (raw numeric costs; currency shown because amounts across currencies are not directly comparable):
+Among these 20 records, 2 exceed their own currency-specific IQR upper fence: 'Skye' (800,000 'Indonesian Rupiah(IDR)'); 'Satoo - Hotel Shangri-La' (800,000 'Indonesian Rupiah(IDR)')
+| Restaurant Name | Currency | City | Locality | Average Cost for two | Price range | Currency IQR upper fence | Above currency IQR fence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 'Skye' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Grand Indonesia Mall, Thamrin' | 800000 | 3 | 502,500.00 | True |
+| 'Satoo - Hotel Shangri-La' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Hotel Shangri-La, Sudirman' | 800000 | 3 | 502,500.00 | True |
+| 'Sushi Masa' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Penjaringan' | 500000 | 3 | 502,500.00 | False |
+| '3 Wise Monkeys' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Senopati' | 450000 | 3 | 502,500.00 | False |
+| 'Avec Moi Restaurant and Bar' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Thamrin' | 350000 | 3 | 502,500.00 | False |
+| 'Lucky Cat Coffee & Kitchen' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Plaza Festival, Kuningan' | 300000 | 3 | 502,500.00 | False |
+| 'Onokabe' | 'Indonesian Rupiah(IDR)' | 'Tangerang' | 'Alam Sutera Town Center, Serpong Utara' | 300000 | 3 | 502,500.00 | False |
+| 'Lemongrass' | 'Indonesian Rupiah(IDR)' | 'Bogor' | 'Bogor Utara' | 250000 | 3 | 502,500.00 | False |
+| 'MONKS' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Kelapa Gading' | 250000 | 3 | 502,500.00 | False |
+| 'Talaga Sampireun' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Cengkareng' | 200000 | 3 | 502,500.00 | False |
+| 'OJJU' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Gandaria City Mall, Gandaria' | 200000 | 3 | 502,500.00 | False |
+| 'Union Deli' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Grand Indonesia Mall, Thamrin' | 200000 | 3 | 502,500.00 | False |
+| 'Zenbu' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Kota Kasablanka, Tebet' | 200000 | 3 | 502,500.00 | False |
+| 'Talaga Sampireun' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Taman Impian Jaya Ancol, Ancol' | 200000 | 3 | 502,500.00 | False |
+| 'Talaga Sampireun' | 'Indonesian Rupiah(IDR)' | 'Tangerang' | 'Pondok Aren' | 200000 | 3 | 502,500.00 | False |
+| 'Toodz House' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Fatmawati' | 165000 | 3 | 502,500.00 | False |
+| "Noah's Barn Coffeenery" | 'Indonesian Rupiah(IDR)' | 'Bandung' | 'Dago' | 150000 | 3 | 502,500.00 | False |
+| 'Flip Burger' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Senopati' | 120000 | 3 | 502,500.00 | False |
+| 'Fish Streat' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Tanjung Duren' | 100000 | 3 | 502,500.00 | False |
+| 'Fish Streat' | 'Indonesian Rupiah(IDR)' | 'Jakarta' | 'Tebet' | 100000 | 3 | 502,500.00 | False |
+Cost summary within each currency (native units; use within-currency statistics only, not as exchange-rate comparisons):
+| Currency | Records | Zero | Negative | Median | Mean | P95 | P99 | Maximum | IQR upper fence | Above fence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 'Indian Rupees(Rs.)' | 8652 | 9 | 0 | 450.00 | 623.37 | 1,700.00 | 3,000.00 | 8,000.00 | 1,300.00 | 813 |
+| 'Dollar($)' | 482 | 9 | 0 | 25.00 | 31.51 | 70.00 | 275.70 | 500.00 | 85.00 | 11 |
+| 'Pounds(\ufffd\ufffd)' | 80 | 0 | 0 | 40.00 | 47.81 | 101.00 | 174.70 | 230.00 | 92.50 | 7 |
+| 'Brazilian Real(R$)' | 60 | 0 | 0 | 100.00 | 134.67 | 300.00 | 370.50 | 400.00 | 338.75 | 2 |
+| 'Rand(R)' | 60 | 0 | 0 | 340.00 | 419.73 | 712.75 | 2,224.70 | 3,210.00 | 750.00 | 3 |
+| 'Emirati Diram(AED)' | 60 | 0 | 0 | 145.00 | 166.42 | 357.50 | 500.00 | 500.00 | 454.38 | 3 |
+| 'NewZealand($)' | 40 | 0 | 0 | 60.00 | 69.75 | 123.50 | 196.10 | 200.00 | 150.00 | 2 |
+| 'Turkish Lira(TL)' | 34 | 0 | 0 | 70.00 | 84.85 | 157.00 | 324.10 | 400.00 | 168.75 | 2 |
+| 'Botswana Pula(P)' | 22 | 0 | 0 | 1,150.00 | 1,606.82 | 3,950.00 | 5,580.00 | 6,000.00 | 3,018.75 | 2 |
+| 'Indonesian Rupiah(IDR)' | 21 | 0 | 0 | 200,000.00 | 281,190.48 | 800,000.00 | 800,000.00 | 800,000.00 | 502,500.00 | 2 |
+| 'Qatari Rial(QR)' | 20 | 0 | 0 | 185.00 | 223.75 | 502.50 | 540.50 | 550.00 | 495.00 | 2 |
+| 'Sri Lankan Rupee(LKR)' | 20 | 0 | 0 | 2,200.00 | 2,375.00 | 4,025.00 | 4,405.00 | 4,500.00 | 4,912.50 | 0 |
+Currency interpretation: the file contains 12 currency labels; a large numeric cost can reflect a different unit as well as an outlier. No exchange rates or conversion date are present in this dataset, so cross-currency cost comparisons cannot establish invalidity. Zero and unusually high amounts warrant source confirmation, not automatic deletion.
+
+5. FEATURE SUITABILITY (ALL ORIGINAL COLUMNS)
+----------------------------------------------------------------------------------------------------
+Recommendations are for a prospective rating prediction scenario; availability must be confirmed for the actual product use case.
+| Feature name | Data type | Predictive usefulness | Data leakage risk | Availability at prediction time | Recommended treatment | Explanation |
+| --- | --- | --- | --- | --- | --- | --- |
+| Restaurant ID | int64 | Low direct; may memorize restaurants | Indirect proxy / memorization risk | Available only if restaurant is already identified | Exclude from baseline predictors | An identifier is not an intrinsic restaurant attribute and can leak entity-specific information across random splits. |
+| Restaurant Name | str | Potential brand signal, but high-cardinality | Indirect proxy / memorization risk | Usually known for an existing restaurant | Exclude initially; reconsider only with entity-aware validation | Name may identify a chain or encode location, but exact-name learning can memorize records. |
+| Country Code | int64 | Useful geographic context | No direct target derivation identified | Generally available | Treat as categorical, not an ordered number | Numeric codes label countries; distances between codes have no meaning. |
+| City | str | Useful geographic context | Possible geographic proxy / split sensitivity | Generally available | Categorical encoding; validate across cities | May capture market-level differences; random splits can overstate generalization to unseen cities. |
+| Address | str | Potentially useful location detail | High-cardinality identity proxy | May be available for listed restaurants | Exclude raw address initially; prefer validated location features | Near-unique text encourages memorization and overlaps with locality and coordinates. |
+| Locality | str | Useful neighborhood context | Possible geographic proxy / split sensitivity | Generally available | Consider one locality field; validate across locations | Neighborhoods can correlate with ratings and may not transfer to unseen areas. |
+| Locality Verbose | str | Useful but overlaps with Locality and City | Redundant geographic proxy | Generally available | Prefer either this or a simpler locality representation, not both | Contains a verbose hierarchy that overlaps other location columns. |
+| Longitude | float64 | Useful spatial signal | Possible geographic proxy / split sensitivity | Generally available for a known location | Use with Latitude; evaluate geographic generalization | Coordinates describe location but may encode region-specific effects. |
+| Latitude | float64 | Useful spatial signal | Possible geographic proxy / split sensitivity | Generally available for a known location | Use with Longitude; evaluate geographic generalization | Coordinates describe location but may encode region-specific effects. |
+| Cuisines | str | Likely useful restaurant characteristic | No direct target derivation identified | Generally available from a listing | Handle as multi-label categorical text; inspect missing entries | Cuisine categories can explain preference differences; avoid assuming a single category where multiple are listed. |
+| Average Cost for two | int64 | Potentially useful price-position signal | No direct rating derivation identified | Usually available only when price information is published | Review extremes; interpret together with Currency before any scaling | This field is strongly skewed and mixes monetary units across currencies. |
+| Currency | str | Context needed to interpret cost | No direct target derivation identified | Available with cost listings | Treat as categorical; do not compare raw costs across currencies | Currency units differ, so the cost number is not comparable across currencies without a documented conversion basis. |
+| Has Table booking | str | Potentially useful service attribute | No direct target derivation identified | Generally available from a listing | Categorical; verify its definition and coverage | A listing attribute, though it may vary by platform or time. |
+| Has Online delivery | str | Potentially useful service attribute | No direct target derivation identified | Generally available from a listing | Categorical; verify its definition and coverage | Availability may differ by platform or time. |
+| Is delivering now | str | Potentially useful for a real-time task | Temporal / snapshot leakage risk | Only available at prediction time if queried live | Exclude for static rating prediction unless prediction-time availability is established | A transient status may not be known when ratings are predicted and may change after this dataset snapshot. |
+| Switch to order menu | str | None in this dataset | None identified | Observed value is constant | Exclude as a constant feature | A constant column cannot distinguish records in the inspected data. |
+| Price range | int64 | Potentially useful coarse price category | No direct rating derivation identified | May be known if the listing is already priced | Consider as categorical/ordinal only after confirming its meaning | Could overlap with cost and may not be available before a price is set. |
+| Aggregate rating | float64 | Target variable | Direct target | Unavailable before the rating is predicted | Keep as y only; never include as an input | This is the outcome the task intends to predict. |
+| Rating color | str | No legitimate pre-rating usefulness | Direct target-derived leakage | Unavailable before the rating exists | Exclude from predictors | Observed values map to target rating bands and describe the rating. |
+| Rating text | str | No legitimate pre-rating usefulness | Direct target-derived leakage | Unavailable before the rating exists | Exclude from predictors | Observed labels include 'Not rated' for all zero-target rows and rating descriptors for rated rows. |
+| Votes | int64 | Potential popularity / confidence signal | Strong outcome-time leakage risk | Availability at the intended prediction time is unverified | Exclude for a prospective rating prediction unless its timestamp and pre-rating availability are established | Vote counts can accumulate after ratings are submitted and are strongly associated with whether a rating exists. |
+
+6. VISUALIZATIONS
+----------------------------------------------------------------------------------------------------
+outputs/graphs/rating_votes_relationship.png
+outputs/graphs/rating_label_relationship.png
+outputs/graphs/unicode_affected_counts.png
+outputs/graphs/cost_distribution.png
+outputs/graphs/cost_by_currency.png
+outputs/graphs/highest_cost_records.png
+
+No cleaning, preprocessing, row removal, or model training was performed.

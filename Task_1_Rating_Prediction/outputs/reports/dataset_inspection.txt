@@ -1,0 +1,207 @@
+DATASET INSPECTION REPORT
+================================================================================
+Dataset filename: Dataset .csv
+Dataset format: CSV (.csv)
+Dataset path: D:\Cognifyz_ML_Internship\Task_1_Rating_Prediction\data\raw\Dataset .csv
+Rows: 9551
+Columns: 21
+
+COLUMN NAMES
+--------------------------------------------------------------------------------
+Restaurant ID, Restaurant Name, Country Code, City, Address, Locality, Locality Verbose, Longitude, Latitude, Cuisines, Average Cost for two, Currency, Has Table booking, Has Online delivery, Is delivering now, Switch to order menu, Price range, Aggregate rating, Rating color, Rating text, Votes
+
+FIRST 10 RECORDS
+--------------------------------------------------------------------------------
+ Restaurant ID                          Restaurant Name  Country Code             City                                                                             Address                                        Locality                                             Locality Verbose  Longitude  Latitude                           Cuisines  Average Cost for two         Currency Has Table booking Has Online delivery Is delivering now Switch to order menu  Price range  Aggregate rating Rating color Rating text  Votes
+       6317637                         Le Petit Souffle           162      Makati City             Third Floor, Century City Mall, Kalayaan Avenue, Poblacion, Makati City       Century City Mall, Poblacion, Makati City       Century City Mall, Poblacion, Makati City, Makati City 121.027535 14.565443         French, Japanese, Desserts                  1100 Botswana Pula(P)               Yes                  No                No                   No            3               4.8   Dark Green   Excellent    314
+       6304287                         Izakaya Kikufuji           162      Makati City                 Little Tokyo, 2277 Chino Roces Avenue, Legaspi Village, Makati City      Little Tokyo, Legaspi Village, Makati City      Little Tokyo, Legaspi Village, Makati City, Makati City 121.014101 14.553708                           Japanese                  1200 Botswana Pula(P)               Yes                  No                No                   No            3               4.5   Dark Green   Excellent    591
+       6300002                   Heat - Edsa Shangri-La           162 Mandaluyong City                            Edsa Shangri-La, 1 Garden Way, Ortigas, Mandaluyong City      Edsa Shangri-La, Ortigas, Mandaluyong City Edsa Shangri-La, Ortigas, Mandaluyong City, Mandaluyong City 121.056831 14.581404   Seafood, Asian, Filipino, Indian                  4000 Botswana Pula(P)               Yes                  No                No                   No            4               4.4        Green   Very Good    270
+       6318506                                     Ooma           162 Mandaluyong City              Third Floor, Mega Fashion Hall, SM Megamall, Ortigas, Mandaluyong City          SM Megamall, Ortigas, Mandaluyong City     SM Megamall, Ortigas, Mandaluyong City, Mandaluyong City 121.056475 14.585318                    Japanese, Sushi                  1500 Botswana Pula(P)                No                  No                No                   No            4               4.9   Dark Green   Excellent    365
+       6314302                              Sambo Kojin           162 Mandaluyong City                    Third Floor, Mega Atrium, SM Megamall, Ortigas, Mandaluyong City          SM Megamall, Ortigas, Mandaluyong City     SM Megamall, Ortigas, Mandaluyong City, Mandaluyong City 121.057508 14.584450                   Japanese, Korean                  1500 Botswana Pula(P)               Yes                  No                No                   No            4               4.8   Dark Green   Excellent    229
+      18189371                             Din Tai Fung           162 Mandaluyong City             Ground Floor, Mega Fashion Hall, SM Megamall, Ortigas, Mandaluyong City          SM Megamall, Ortigas, Mandaluyong City     SM Megamall, Ortigas, Mandaluyong City, Mandaluyong City 121.056314 14.583764                            Chinese                  1000 Botswana Pula(P)                No                  No                No                   No            3               4.4        Green   Very Good    336
+       6300781                               Buffet 101           162       Pasay City Building K, SM By The Bay, Sunset Boulevard, Mall of Asia Complex (MOA), Pasay City SM by the Bay, Mall of Asia Complex, Pasay City  SM by the Bay, Mall of Asia Complex, Pasay City, Pasay City 120.979667 14.531333                    Asian, European                  2000 Botswana Pula(P)               Yes                  No                No                   No            4               4.0        Green   Very Good    520
+       6301290                                  Vikings           162       Pasay City   Building B, By The Bay, Seaside Boulevard, Mall of Asia Complex (MOA), Pasay City SM by the Bay, Mall of Asia Complex, Pasay City  SM by the Bay, Mall of Asia Complex, Pasay City, Pasay City 120.979333 14.540000 Seafood, Filipino, Asian, European                  2000 Botswana Pula(P)               Yes                  No                No                   No            4               4.2        Green   Very Good    677
+       6300010 Spiral - Sofitel Philippine Plaza Manila           162       Pasay City               Plaza Level, Sofitel Philippine Plaza Manila, CCP Complex, Pasay City     Sofitel Philippine Plaza Manila, Pasay City      Sofitel Philippine Plaza Manila, Pasay City, Pasay City 120.980090 14.552990            European, Asian, Indian                  6000 Botswana Pula(P)               Yes                  No                No                   No            4               4.9   Dark Green   Excellent    621
+       6314987                                 Locavore           162       Pasig City                 Brixton Technology Center, 10 Brixton Street, Kapitolyo, Pasig City                                       Kapitolyo                                        Kapitolyo, Pasig City 121.056532 14.572041                           Filipino                  1100 Botswana Pula(P)               Yes                  No                No                   No            3               4.8   Dark Green   Excellent    532
+
+DATA TYPES
+--------------------------------------------------------------------------------
+Restaurant ID             int64
+Restaurant Name             str
+Country Code              int64
+City                        str
+Address                     str
+Locality                    str
+Locality Verbose            str
+Longitude               float64
+Latitude                float64
+Cuisines                    str
+Average Cost for two      int64
+Currency                    str
+Has Table booking           str
+Has Online delivery         str
+Is delivering now           str
+Switch to order menu        str
+Price range               int64
+Aggregate rating        float64
+Rating color                str
+Rating text                 str
+Votes                     int64
+
+STATISTICAL SUMMARY
+--------------------------------------------------------------------------------
+        Restaurant ID  Restaurant Name  Country Code       City                     Address         Locality            Locality Verbose    Longitude     Latitude      Cuisines  Average Cost for two            Currency Has Table booking Has Online delivery Is delivering now Switch to order menu  Price range  Aggregate rating Rating color Rating text         Votes
+count    9.551000e+03             9551   9551.000000       9551                        9551             9551                        9551  9551.000000  9551.000000          9542           9551.000000                9551              9551                9551              9551                 9551  9551.000000       9551.000000         9551        9551   9551.000000
+unique            NaN             7446           NaN        141                        8918             1208                        1265          NaN          NaN          1825                   NaN                  12                 2                   2                 2                    1          NaN               NaN            6           6           NaN
+top               NaN  Cafe Coffee Day           NaN  New Delhi  Dilli Haat, INA, New Delhi  Connaught Place  Connaught Place, New Delhi          NaN          NaN  North Indian                   NaN  Indian Rupees(Rs.)                No                  No                No                   No          NaN               NaN       Orange     Average           NaN
+freq              NaN               83           NaN       5473                          11              122                         122          NaN          NaN           936                   NaN                8652              8393                7100              9517                 9551          NaN               NaN         3737        3737           NaN
+mean     9.051128e+06              NaN     18.365616        NaN                         NaN              NaN                         NaN    64.126574    25.854381           NaN           1199.210763                 NaN               NaN                 NaN               NaN                  NaN     1.804837          2.666370          NaN         NaN    156.909748
+std      8.791521e+06              NaN     56.750546        NaN                         NaN              NaN                         NaN    41.467058    11.007935           NaN          16121.183073                 NaN               NaN                 NaN               NaN                  NaN     0.905609          1.516378          NaN         NaN    430.169145
+min      5.300000e+01              NaN      1.000000        NaN                         NaN              NaN                         NaN  -157.948486   -41.330428           NaN              0.000000                 NaN               NaN                 NaN               NaN                  NaN     1.000000          0.000000          NaN         NaN      0.000000
+25%      3.019625e+05              NaN      1.000000        NaN                         NaN              NaN                         NaN    77.081343    28.478713           NaN            250.000000                 NaN               NaN                 NaN               NaN                  NaN     1.000000          2.500000          NaN         NaN      5.000000
+50%      6.004089e+06              NaN      1.000000        NaN                         NaN              NaN                         NaN    77.191964    28.570469           NaN            400.000000                 NaN               NaN                 NaN               NaN                  NaN     2.000000          3.200000          NaN         NaN     31.000000
+75%      1.835229e+07              NaN      1.000000        NaN                         NaN              NaN                         NaN    77.282006    28.642758           NaN            700.000000                 NaN               NaN                 NaN               NaN                  NaN     2.000000          3.700000          NaN         NaN    131.000000
+max      1.850065e+07              NaN    216.000000        NaN                         NaN              NaN                         NaN   174.832089    55.976980           NaN         800000.000000                 NaN               NaN                 NaN               NaN                  NaN     4.000000          4.900000          NaN         NaN  10934.000000
+
+MISSING VALUES BY COLUMN
+--------------------------------------------------------------------------------
+                      Missing  Missing %
+Restaurant ID               0       0.00
+Restaurant Name             0       0.00
+Country Code                0       0.00
+City                        0       0.00
+Address                     0       0.00
+Locality                    0       0.00
+Locality Verbose            0       0.00
+Longitude                   0       0.00
+Latitude                    0       0.00
+Cuisines                    9       0.09
+Average Cost for two        0       0.00
+Currency                    0       0.00
+Has Table booking           0       0.00
+Has Online delivery         0       0.00
+Is delivering now           0       0.00
+Switch to order menu        0       0.00
+Price range                 0       0.00
+Aggregate rating            0       0.00
+Rating color                0       0.00
+Rating text                 0       0.00
+Votes                       0       0.00
+
+Total missing cells: 9
+
+Duplicate rows (exact full-row matches after the first): 0
+
+TEXT ENCODING / REPLACEMENT-CHARACTER CHECK
+--------------------------------------------------------------------------------
+Cells containing U+FFFD (replacement character): Restaurant Name: 103, City: 54, Address: 89, Locality: 34, Locality Verbose: 66, Cuisines: 2, Currency: 80
+Total affected cells: 428
+
+UNIQUE VALUE COUNTS FOR CATEGORICAL COLUMNS
+--------------------------------------------------------------------------------
+                      Unique values
+Restaurant Name                7446
+City                            141
+Address                        8918
+Locality                       1208
+Locality Verbose               1265
+Cuisines                       1825
+Currency                         12
+Has Table booking                 2
+Has Online delivery               2
+Is delivering now                 2
+Switch to order menu              1
+Rating color                      6
+Rating text                       6
+
+FEATURE TYPE IDENTIFICATION
+--------------------------------------------------------------------------------
+Numerical columns: ['Restaurant ID', 'Country Code', 'Longitude', 'Latitude', 'Average Cost for two', 'Price range', 'Aggregate rating', 'Votes']
+Categorical/non-numerical columns: ['Restaurant Name', 'City', 'Address', 'Locality', 'Locality Verbose', 'Cuisines', 'Currency', 'Has Table booking', 'Has Online delivery', 'Is delivering now', 'Switch to order menu', 'Rating color', 'Rating text']
+Constant columns (no observed variation): ['Switch to order menu']
+
+POTENTIAL TARGET EXAMINATION
+--------------------------------------------------------------------------------
+Selected potential target: Aggregate rating
+Selection basis: unique column name matching rating/score/stars terms after excluding label-like names.
+Candidate target columns: ['Aggregate rating']
+Data type: float64
+Minimum: 0.0
+Maximum: 4.9
+Missing values: 0 (0.00%)
+Scale diagnostic: Diagnostic range used: 0–5, based on a conventional restaurant rating scale; confirm against the project rubric. Values outside that range: 0.
+Other unusual-value diagnostic: Zero-valued target records: 2148. A zero may represent a special 'not rated' code; this inspection does not recode it.
+Observed label association: Rating text='Not rated' for 2148/2148 zero-valued records
+Value distribution (including missing values):
+Aggregate rating
+4.8      25
+4.5      95
+4.4     144
+4.9      61
+4.0     266
+4.2     221
+4.3     174
+3.6     458
+4.7      42
+3.0     468
+3.8     400
+3.7     427
+3.2     522
+3.1     519
+0.0    2148
+4.1     274
+3.3     483
+4.6      78
+3.9     335
+3.4     498
+3.5     480
+2.2      27
+2.9     381
+2.4      87
+2.6     191
+2.8     315
+2.1      15
+2.7     250
+2.5     110
+1.8       1
+2.0       7
+2.3      47
+1.9       2
+
+POSSIBLE INPUT FEATURES
+--------------------------------------------------------------------------------
+These are non-target columns not flagged as rating-derived. Their usefulness and availability at prediction time still require review.
+- Restaurant ID
+- Restaurant Name
+- Country Code
+- City
+- Address
+- Locality
+- Locality Verbose
+- Longitude
+- Latitude
+- Cuisines
+- Average Cost for two
+- Currency
+- Has Table booking
+- Has Online delivery
+- Is delivering now
+- Price range
+- Votes
+Identity-like or high-cardinality fields to review: ['Restaurant ID', 'Restaurant Name', 'City', 'Address', 'Locality', 'Locality Verbose', 'Cuisines']
+
+POSSIBLE LEAKAGE / AVAILABILITY RISKS
+--------------------------------------------------------------------------------
+- Rating color: rating/score-like column name; each observed target value maps to one value in this column
+- Rating text: rating/score-like column name; each observed target value maps to one value in this column
+- Identifier-like or high-cardinality text fields can encourage memorization and should be assessed before use.
+- Votes/count fields may reflect information collected after or alongside ratings; confirm prediction-time availability.
+
+VISUALIZATIONS
+--------------------------------------------------------------------------------
+target_distribution.png
+missing_values.png
+numerical_distributions.png
+categorical_summaries.png
+
+Inspection is read-only: no records were cleaned, transformed, or used to train a model.

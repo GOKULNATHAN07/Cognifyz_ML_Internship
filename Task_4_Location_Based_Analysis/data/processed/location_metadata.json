@@ -1,0 +1,31 @@
+{
+  "input_row_count": 9551,
+  "cleaned_output_row_count": 9551,
+  "geo_valid_output_row_count": 9052,
+  "rated_output_row_count": 7403,
+  "invalid_coordinate_row_count": 499,
+  "exact_zero_coordinate_row_count": 497,
+  "partial_zero_coordinate_row_count": 2,
+  "missing_values": {
+    "Cuisines": 9
+  },
+  "preprocessing_rules": [
+    "Preserve every original record in restaurants_cleaned.csv.",
+    "Latitude and longitude must both be numeric.",
+    "Latitude must be within -90 through 90.",
+    "Longitude must be within -180 through 180.",
+    "Latitude and longitude must both be nonzero.",
+    "Add Geographic Valid to the cleaned data.",
+    "Preserve original Restaurant ID values.",
+    "Create a separate rated-only dataset where Aggregate rating is greater than zero.",
+    "Treat Aggregate rating equal to zero as unrated.",
+    "Do not convert or compare costs across currencies.",
+    "Do not use Rating text, Rating color or Votes as predictive features."
+  ],
+  "dataset_sha256": "a6dd60a62021bf7e227a7998eb242b40e11b1919c0eb7d4039b1893c541bf33d",
+  "original_source_dataset": "D:\\Cognifyz_ML_Internship\\Task_1_Rating_Prediction\\data\\raw\\Dataset .csv",
+  "raw_dataset_copy": "D:\\Cognifyz_ML_Internship\\Task_4_Location_Based_Analysis\\data\\raw\\Dataset .csv",
+  "cleaned_output_path": "D:\\Cognifyz_ML_Internship\\Task_4_Location_Based_Analysis\\data\\processed\\restaurants_cleaned.csv",
+  "geo_valid_output_path": "D:\\Cognifyz_ML_Internship\\Task_4_Location_Based_Analysis\\data\\processed\\restaurants_geo_valid.csv",
+  "rated_output_path": "D:\\Cognifyz_ML_Internship\\Task_4_Location_Based_Analysis\\data\\processed\\restaurants_rated.csv"
+}

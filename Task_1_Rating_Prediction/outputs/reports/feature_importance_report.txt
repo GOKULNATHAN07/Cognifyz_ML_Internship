@@ -1,0 +1,138 @@
+FEATURE IMPORTANCE AND LINEAR COEFFICIENT REPORT
+============================================================================================
+Source:
+- Existing fitted Stage 7 pipelines.
+- Held-out test set from the unchanged 80:20 split.
+- random_state=42 for permutation importance.
+- 10 permutation repeats.
+- Negative RMSE permutation scoring; the complete original-column
+  input space was permuted.
+
+A. DECISION TREE BUILT-IN FEATURE IMPORTANCE
+--------------------------------------------------------------------------------------------
+Top original features aggregated by summing impurity importance:
+| Original feature | Importance | Importance % |
+| --- | ---: | ---: |
+| Longitude | 0.31099557 | 31.10% |
+| Latitude | 0.15547579 | 15.55% |
+| Cuisines | 0.15512238 | 15.51% |
+| Locality | 0.14205446 | 14.21% |
+| Price range | 0.09647521 | 9.65% |
+| Average Cost for two | 0.05463601 | 5.46% |
+| City | 0.04889111 | 4.89% |
+| Has Online delivery | 0.01646877 | 1.65% |
+| Country Code | 0.00752116 | 0.75% |
+| Has Table booking | 0.00698110 | 0.70% |
+| Currency | 0.00519069 | 0.52% |
+| Is delivering now | 0.00018776 | 0.02% |
+
+The Decision Tree uses impurity-based importance over 1,370
+transformed features. One-hot categories and individual cuisine
+tokens are separate transformed columns. Aggregating them to
+original column names is descriptive and can still be affected
+by high-cardinality encoding. Impurity importance is not causal
+and can be unstable or biased toward features with many split
+opportunities.
+
+B. LINEAR REGISTRATION COEFFICIENT ANALYSIS
+--------------------------------------------------------------------------------------------
+Linear Regression intercept: 3.82368577
+All numeric features enter after StandardScaler. One-hot features
+are zero/one indicator columns. Cuisine features are individual
+multi-label indicators.
+
+Largest positive transformed coefficients:
+| Transformed feature | Original feature | Coefficient |
+| --- | --- | ---: |
+| categorical__Locality_Feroze Shah Road | Locality | 1.29477705 |
+| categorical__Locality_Doora | Locality | 1.10147396 |
+| cuisines__cuisine__Curry | Cuisines | 1.10015802 |
+| categorical__Locality_Setor De Clubes Esportivos Sul | Locality | 1.09987239 |
+| categorical__Locality_Old Dutch Hospital, Fort | Locality | 0.97566013 |
+| categorical__Locality_Y۱ld۱zevler | Locality | 0.96315678 |
+| categorical__Locality_Colmore Business District | Locality | 0.95512185 |
+| cuisines__cuisine__Persian | Cuisines | 0.92762556 |
+| cuisines__cuisine__Kebab | Cuisines | 0.89367920 |
+| cuisines__cuisine__Restaurant Cafe | Cuisines | 0.88950630 |
+
+Largest negative transformed coefficients:
+| Transformed feature | Original feature | Coefficient |
+| --- | --- | ---: |
+| categorical__Locality_Mission Bay | Locality | -1.99256749 |
+| cuisines__cuisine__Moroccan | Cuisines | -1.41105664 |
+| categorical__Locality_Albemarle Street, Mayfair | Locality | -1.20077478 |
+| categorical__Locality_Levenshulme | Locality | -1.11854937 |
+| categorical__Locality_Kuru�_e��me | Locality | -1.11283299 |
+| categorical__Locality_Covent Garden | Locality | -1.11038639 |
+| categorical__Locality_Omaxe Celebration Mall, Sohna Road, Gurgaon | Locality | -1.06327860 |
+| categorical__Locality_Small Heath | Locality | -0.89618838 |
+| cuisines__cuisine__Soul Food | Cuisines | -0.88788741 |
+| categorical__Locality_Alum Rock | Locality | -0.88050746 |
+
+Aggregated coefficient summaries by original feature:
+| Original feature | Sum of coefficients | Mean absolute coefficient | Largest absolute coefficient | Transformed count |
+| --- | ---: | ---: | ---: | ---: |
+| Locality | 0.00000000 | 0.24431548 | 1.99256749 | 1056 |
+| City | -0.00000000 | 0.21249906 | 0.68466951 | 136 |
+| Country Code | -0.00000000 | 0.20362015 | 0.70778332 | 15 |
+| Cuisines | 6.02092470 | 0.19575702 | 1.41105664 | 141 |
+| Longitude | 0.12248716 | 0.12248716 | 0.12248716 | 1 |
+| Currency | -0.00000000 | 0.09826206 | 0.23821467 | 12 |
+| Latitude | -0.09375549 | 0.09375549 | 0.09375549 | 1 |
+| Price range | 0.06267262 | 0.06267262 | 0.06267262 | 1 |
+| Is delivering now | -0.00000000 | 0.02783919 | 0.02783919 | 2 |
+| Has Online delivery | 0.00000000 | 0.02690957 | 0.02690957 | 2 |
+| Has Table booking | -0.00000000 | 0.02362258 | 0.02362258 | 2 |
+| Average Cost for two | 0.00447246 | 0.00447246 | 0.00447246 | 1 |
+
+Interpretation:
+- Coefficients are conditional associations with the other encoded
+  predictors; they are not causal effects.
+- Scaled numeric coefficients are per-standard-deviation changes.
+- One-hot coefficients are relative to fitted category reference
+  interpretations and cannot be read independently for all categories
+  if the encoder's sparse/drop behavior changes.
+- Summing or averaging coefficients across categories or cuisine
+  indicators is an aggregation, not a native coefficient for the
+  original text feature.
+- Coefficients for one-hot categories should not be compared to
+  differently scaled numeric coefficients as if units were identical.
+
+C. TEST-SET PERMUTATION IMPORTANCE
+--------------------------------------------------------------------------------------------
+Linear Regression:
+| Original feature | Mean importance | Standard deviation |
+| --- | ---: | ---: |
+| City | 0.12861838 | 0.00656010 |
+| Country Code | 0.09090173 | 0.00473071 |
+| Locality | 0.06186353 | 0.00587508 |
+| Longitude | 0.04311695 | 0.00397051 |
+| Cuisines | 0.03536817 | 0.00308436 |
+| Latitude | 0.01974135 | 0.00168813 |
+| Price range | 0.00986097 | 0.00235724 |
+| Currency | 0.00325460 | 0.00101906 |
+| Has Table booking | 0.00093545 | 0.00041014 |
+| Has Online delivery | 0.00081696 | 0.00051207 |
+| Is delivering now | 0.00010964 | 0.00008441 |
+| Average Cost for two | -0.00016238 | 0.00019307 |
+Decision Tree:
+| Original feature | Mean importance | Standard deviation |
+| --- | ---: | ---: |
+| Latitude | 0.09943168 | 0.00655050 |
+| Longitude | 0.08709022 | 0.01024190 |
+| City | 0.07002197 | 0.00683005 |
+| Cuisines | 0.06629005 | 0.00821748 |
+| Price range | 0.02171148 | 0.00626779 |
+| Average Cost for two | 0.01669829 | 0.00687167 |
+| Has Table booking | 0.01235641 | 0.00449207 |
+| Locality | 0.01017417 | 0.00330563 |
+| Country Code | 0.00534616 | 0.00237817 |
+| Has Online delivery | 0.00471282 | 0.00289409 |
+| Currency | 0.00183237 | 0.00103004 |
+| Is delivering now | -0.00004674 | 0.00000000 |
+
+Permutation importance is a descriptive held-out result.
+It reports how much neg-RMSE changes when an original input column
+is randomly permuted. Positive values indicate that randomisation
+decreases score; negative values can occur from noise or collinearity.
+This analysis was not used to select or remove predictors.

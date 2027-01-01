@@ -1,0 +1,56 @@
+MODEL TRAINING AND EVALUATION REPORT
+============================================================================================
+Dataset: modelling_dataset.csv
+Dataset shape: 7403 rows x 13 columns (target included).
+Target: Aggregate rating; training mean=3.440831, testing mean=3.436799.
+Train/test split: 80%/20%; random_state=42.
+Training predictors: 5922 rows x 12 columns.
+Testing predictors: 1481 rows x 12 columns.
+Both regressors and the dummy baseline use exactly the same split.
+Feature list: Country Code, City, Locality, Longitude, Latitude, Cuisines, Average Cost for two, Currency, Has Table booking, Has Online delivery, Is delivering now, Price range
+Target and approved leakage columns were excluded from X.
+Preprocessors were embedded in sklearn Pipelines and fit through Pipeline.fit(X_train, y_train) only; test data was passed to predict after fitting.
+
+ALGORITHMS AND HYPERPARAMETERS
+--------------------------------------------------------------------------------------------
+Linear Regression: copy_X=True, fit_intercept=True, n_jobs=None, positive=False, tol=1e-06
+Decision Tree: ccp_alpha=0.0, criterion='squared_error', max_depth=None, max_features=None, max_leaf_nodes=None, min_impurity_decrease=0.0, min_samples_leaf=1, min_samples_split=2, min_weight_fraction_leaf=0.0, monotonic_cst=None, random_state=42, splitter='best'
+Dummy Mean: constant=None, quantile=None, strategy='mean'
+No hyperparameter search or model tuning was performed.
+
+METRICS (TRAINING IS IN-SAMPLE; TESTING IS HELD OUT)
+--------------------------------------------------------------------------------------------
+| Model | Split | MSE | RMSE | MAE | R2 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Linear Regression | Train | 0.109420 | 0.330787 | 0.241933 | 0.639797 |
+| Linear Regression | Test | 0.162963 | 0.403687 | 0.313824 | 0.473090 |
+| Decision Tree | Train | 0.000004 | 0.002055 | 0.000051 | 0.999986 |
+| Decision Tree | Test | 0.255692 | 0.505660 | 0.385820 | 0.173268 |
+| Dummy Mean | Train | 0.303774 | 0.551157 | 0.448172 | 0.000000 |
+| Dummy Mean | Test | 0.309297 | 0.556145 | 0.455175 | -0.000053 |
+
+BASELINE COMPARISON
+--------------------------------------------------------------------------------------------
+Linear Regression test RMSE improvement over Dummy Mean: 0.152458 rating points (27.41%).
+Decision Tree test RMSE improvement over Dummy Mean: 0.050484 rating points (9.08%).
+Lower test MSE/RMSE/MAE and higher test R2 than the mean baseline indicate improvement on this split. These comparisons do not establish performance on other splits or future populations.
+
+OBSERVATIONS AND LIMITATIONS
+--------------------------------------------------------------------------------------------
+Linear Regression: Train/test RMSE gap is 0.072900; interpret alongside held-out metrics and the baseline rather than as proof of model quality.
+Decision Tree: Test RMSE exceeds training RMSE by 0.503605; this is a generalization gap and may indicate overfitting.
+Dummy Mean: The DummyRegressor predicts only the mean rating learned from the training target.
+Prediction errors are measured in rating points for RMSE and MAE; MSE is in squared rating points. R2 below zero means the model is worse than predicting the test-set mean for this test sample.
+The single random split is not cross-validation. Restaurant-, city-, or time-based generalization was not evaluated.
+The decision tree uses defaults and may overfit; no tuning was done.
+Votes and target-derived fields were excluded according to the approved feature policy. The remaining feature availability and dataset snapshot may not represent a prospective deployment setting.
+Feature importance analysis is deferred pending user approval.
+
+VISUALIZATIONS
+--------------------------------------------------------------------------------------------
+outputs/graphs/linear_regression_actual_vs_predicted.png
+outputs/graphs/decision_tree_actual_vs_predicted.png
+outputs/graphs/residual_distributions.png
+outputs/graphs/model_comparison.png
+
+No feature importance analysis or model improvement was performed.

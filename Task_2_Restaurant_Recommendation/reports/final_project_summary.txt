@@ -1,0 +1,68 @@
+COGNIFYZ ML INTERNSHIP - TASK 2
+FINAL PROJECT SUMMARY
+
+PROJECT
+Restaurant Recommendation System
+Folder: Task_2_Restaurant_Recommendation
+
+OBJECTIVE
+Provide content-based restaurant recommendations using cuisine, price range,
+city/locality, and optional table-booking and online-delivery preferences.
+
+DATASET
+The raw project copy is data/raw/Dataset .csv. It contains 9,551 rows and 21
+columns. The approved original Task 1 source SHA-256 is:
+A6DD60A62021BF7E227A7998EB242B40E11B1919C0EB7D4039B1893C541BF33D
+The raw dataset is unchanged. Processed data and cuisine feature artifacts are
+stored in data/processed/.
+
+IMPLEMENTATION
+src/preprocessing.py validates required source columns and restaurant IDs,
+normalizes cuisines, city/locality and service fields, validates price ranges,
+marks invalid coordinates unavailable, and represents unrated records without
+a numeric rating value.
+
+src/feature_engineering.py creates separate binary representations for
+multi-label cuisine tokens, price range, city, and locality.
+
+src/recommender.py applies supplied filters strictly and then ranks eligible
+restaurants using cosine similarity over active feature blocks. Approved
+initial weights are cuisine 0.70, price range 0.15, city 0.075, locality 0.075.
+Weights are starting values and have not been optimized. Positive aggregate
+ratings are used only as a secondary tie-break. IDs are used for alignment and
+deduplication, not similarity. Raw costs are not compared across currencies.
+
+src/evaluation.py evaluates sample profiles using preference match rates,
+catalogue coverage, list diversity, score distributions, and edge cases.
+
+VERIFIED EVALUATION
+Eight fixed profiles requested five recommendations each. All supplied
+applicable preferences matched 100% of returned results. Across the profile
+lists, 38 unique restaurant IDs were recommended from 9,551 records, for
+0.3979% sample-profile catalogue coverage. Two restaurants appeared in multiple
+profiles; there were no duplicate IDs within any result list.
+
+There is no user-interaction or ground-truth preference data. These are proxy
+checks only, not real-world satisfaction or accuracy. Precision, recall, and
+NDCG were not measured. A similarity score of 1.000 indicates exact matching
+across the active feature blocks, not guaranteed recommendation quality.
+The no-preference case is a default ranking fallback and is not included as a
+preference-satisfaction result.
+
+TESTS AND OUTPUTS
+The complete Task 2 suite passed 25 tests. The saved demonstration results are
+outputs/recommendations/sample_recommendations.csv (25 recommended rows plus
+one explicit no-match row). EDA and evaluation visualizations are under
+outputs/graphs/. Notebook validation and execution are recorded in the
+reproducibility report.
+
+MODEL ARTIFACT
+No separately trained model exists or is required. The recommendation engine
+is Python source code and loads processed feature artifacts from data/processed/.
+The models/ folder is intentionally empty; no placeholder model was created.
+
+LIMITATIONS
+The system has no user feedback data, no ground-truth relevance, and no
+independently validated feature weights. Location ranking uses exact normalized
+city/locality categories, not geographic distance. Catalogue coverage is based
+on only eight sample profiles. No collaborative filtering is implemented.

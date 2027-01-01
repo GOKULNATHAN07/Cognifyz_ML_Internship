@@ -1,0 +1,178 @@
+COGNIFYZ ML INTERNSHIP - TASK 1 FINAL PROJECT SUMMARY
+====================================================================
+
+Project:
+Restaurant Rating Prediction
+
+Dataset:
+- Raw file: data/raw/Dataset .csv
+- Raw SHA-256: A6DD60A62021BF7E227A7998EB242B40E11B1919C0EB7D4039B1893C541BF33D
+- Original shape: 9551 rows x 21 columns
+- Cleaned shape: 9551 rows x 21 columns
+- Modelling shape: 7403 rows x 13 columns
+
+Target:
+Aggregate rating
+
+Predictors:
+Country Code, City, Locality, Longitude, Latitude, Cuisines,
+Average Cost for two, Currency, Has Table booking, Has Online delivery,
+Is delivering now, Price range
+
+Split:
+- 5922 training rows
+- 1481 testing rows
+- 80:20 split
+- random_state=42
+- Same split used by all Stage 7 and Stage 8 evaluation models
+
+LINEAR REGRESSION
+----------------------------------------------------------------------------------------------------
+Training metrics:
+- MSE: 0.109420
+- RMSE: 0.330787
+- MAE: 0.241933
+- R2: 0.639797
+
+Test metrics:
+- MSE: 0.162963
+- RMSE: 0.403687
+- MAE: 0.313824
+- R2: 0.473090
+
+ORIGINAL DECISION TREE
+----------------------------------------------------------------------------------------------------
+Training metrics:
+- MSE: 0.000004
+- RMSE: 0.002055
+- MAE: 0.000051
+- R2: 0.999986
+
+Test metrics:
+- MSE: 0.255692
+- RMSE: 0.505660
+- MAE: 0.385820
+- R2: 0.173268
+
+DUMMY MEAN BASELINE
+----------------------------------------------------------------------------------------------------
+Training metrics:
+- MSE: 0.303774
+- RMSE: 0.551157
+- MAE: 0.448172
+- R2: 0.000000
+
+Test metrics:
+- MSE: 0.309297
+- RMSE: 0.556145
+- MAE: 0.455175
+- R2: -0.000053
+
+TUNED DECISION TREE
+----------------------------------------------------------------------------------------------------
+Selected parameters:
+- max_depth=8
+- max_features=None
+- min_samples_leaf=5
+- min_samples_split=2
+- random_state=42
+
+Training-only 5-fold cross-validation:
+- Best cross-validation RMSE: 0.428179
+- The 32 grid combinations used the same complete pipeline and fitting
+  preprocessing separately inside each CV training fold.
+- Cross-validation RMSE is distinct from final test RMSE.
+
+Training metrics:
+- MSE: 0.148639
+- RMSE: 0.385537
+- MAE: 0.299862
+- R2: 0.510693
+
+Test metrics:
+- MSE: 0.167049
+- RMSE: 0.408716
+- MAE: 0.318506
+- R2: 0.459880
+
+COMPARISON
+----------------------------------------------------------------------------------------------------
+Test RMSE:
+- Linear Regression: 0.403687
+- Tuned Decision Tree: 0.408716
+- Original Decision Tree: 0.505660
+- Dummy Mean: 0.556145
+
+Linear Regression achieved the best held-out test RMSE and R2.
+The tuned Decision Tree improved substantially over the original tree and
+performed closely to Linear Regression, but did not outperform it on this
+holdout.
+
+FEATURE IMPORTANCE
+----------------------------------------------------------------------------------------------------
+Decision Tree impurity importance over 1,370 transformed features, aggregated
+descriptively to original predictors:
+1. Longitude
+2. Latitude
+3. Cuisines
+4. Locality
+5. Price range
+6. Average Cost for two
+7. City
+8. Has Online delivery
+9. Country Code
+10. Has Table booking
+11. Currency
+12. Is delivering now
+
+Impurity importance is biased toward high-cardinality features and is not causal.
+
+Linear Regression coefficients were extracted after preprocessing.
+The largest positive transformed coefficients included Feroze Shah Road and
+Doora localities and the Curry cuisine indicator. The largest negative
+transformed coefficients included Mission Bay locality and the Moroccan cuisine
+indicator. Numeric coefficients are conditional per standardized unit. One-hot
+and cuisine coefficients are not directly independent original-feature effects
+and are not causal.
+
+Ten-repeat permutation importance using negative RMSE was calculated only on
+the unchanged held-out test set:
+- Linear Regression: City and Country Code were strongest among the measured
+  original columns.
+- Decision Tree: Latitude and Longitude were strongest among the measured
+  original columns.
+Permutation importance was descriptive and was not used for feature removal,
+tuning, or model selection.
+
+OVERFITTING ASSESSMENT
+----------------------------------------------------------------------------------------------------
+The original Decision Tree had a training RMSE of 0.002055 and test RMSE of
+0.505660, a 0.503605 rating-point gap. The tuned tree had a training RMSE of
+0.385537 and test RMSE of 0.408716, a 0.023179 gap. The tuning therefore
+substantially reduced the observed overfitting. The result does not establish
+future generalization beyond this holdout.
+
+FINAL MODEL RECOMMENDATION
+----------------------------------------------------------------------------------------------------
+Recommend Linear Regression as the primary Stage 9 candidate for this dataset
+and holdout. It has the lowest test MSE, RMSE and MAE and the highest test R2.
+Keep the tuned Decision Tree candidate as a controlled alternative; it showed
+large overfitting reduction and competitive held-out performance but not a
+lower test error than Linear Regression.
+
+The recommendation is based only on this split and dataset. It does not justify
+claiming broad geographical or temporal generalization.
+
+LIMITATIONS
+----------------------------------------------------------------------------------------------------
+- The random split may not measure generalization to entirely new cities or
+  localities.
+- Raw costs in different currencies are not directly comparable.
+- Some restaurant attributes and status fields may change over time.
+- Source U+FFFD replacement characters cannot be reversed without an
+  authoritative original source.
+- Impurity importance may be biased.
+- One-hot coefficients are conditional and not causal.
+- Results are specific to this dataset and holdout split.
+
+No additional model experiments or tuning were performed in Stage 9.

@@ -1,0 +1,27 @@
+Restaurant ID,Restaurant Name,Cuisines,City,Locality,Price range,Aggregate rating,Average Cost for two,Currency,Has Table booking,Has Online delivery,Similarity,profile,result_status,message,rank
+18025105.0,Sinyora's,Italian,New Delhi,Greater Kailash (GK) 1,2.0,4.0,500.0,Indian Rupees(Rs.),No,Yes,1.0,"Italian, price range 2, New Delhi",recommended,,1.0
+313269.0,Tossin Pizza,"Pizza, Italian",New Delhi,Safdarjung,2.0,4.1,900.0,Indian Rupees(Rs.),Yes,Yes,0.7783510776546846,"Italian, price range 2, New Delhi",recommended,,2.0
+18332063.0,The Society Cafe,"Cafe, Italian",New Delhi,South Extension 2,2.0,4.1,800.0,Indian Rupees(Rs.),No,Yes,0.7783510776546846,"Italian, price range 2, New Delhi",recommended,,3.0
+310816.0,NYC.PIE,"Italian, Pizza",New Delhi,Defence Colony,2.0,3.8,900.0,Indian Rupees(Rs.),Yes,Yes,0.7783510776546846,"Italian, price range 2, New Delhi",recommended,,4.0
+312385.0,Play Pizza,"Italian, Pizza",New Delhi,Laxmi Nagar,2.0,3.8,600.0,Indian Rupees(Rs.),No,Yes,0.7783510776546846,"Italian, price range 2, New Delhi",recommended,,5.0
+18445790.0,Kopper Kadai,North Indian,New Delhi,Rajouri Garden,3.0,4.8,1400.0,Indian Rupees(Rs.),No,No,1.0,"North Indian, price range 3",recommended,,1.0
+18357940.0,Zabardast Indian Kitchen,North Indian,New Delhi,Connaught Place,3.0,4.7,1800.0,Indian Rupees(Rs.),Yes,Yes,1.0,"North Indian, price range 3",recommended,,2.0
+70393.0,Bombay Brasserie,North Indian,Chennai,Nungambakkam,3.0,4.6,1200.0,Indian Rupees(Rs.),Yes,Yes,1.0,"North Indian, price range 3",recommended,,3.0
+18420456.0,Band Baaja Baaraat,North Indian,New Delhi,Rajouri Garden,3.0,4.6,1300.0,Indian Rupees(Rs.),Yes,No,1.0,"North Indian, price range 3",recommended,,4.0
+18208924.0,Rang De Basanti Urban Dhaba,North Indian,New Delhi,Hauz Khas Village,3.0,4.4,1300.0,Indian Rupees(Rs.),Yes,Yes,1.0,"North Indian, price range 3",recommended,,5.0
+7076.0,Yo! Dimsum,Chinese,Gurgaon,"Ansal Plaza Mall, Palam Vihar",1.0,3.0,200.0,Indian Rupees(Rs.),No,No,1.0,"Chinese, price range 1, Gurgaon",recommended,,1.0
+18345767.0,Puskar Raj Momos & Chinese Corner,Chinese,Gurgaon,Sector 56,1.0,3.0,200.0,Indian Rupees(Rs.),No,No,1.0,"Chinese, price range 1, Gurgaon",recommended,,2.0
+304718.0,Unique Bus Wales,Chinese,Gurgaon,Old Railway Road,1.0,2.8,200.0,Indian Rupees(Rs.),No,No,1.0,"Chinese, price range 1, Gurgaon",recommended,,3.0
+308681.0,Sona Chinese,Chinese,Gurgaon,"Vyapar Kendra, Palam Vihar",1.0,2.8,400.0,Indian Rupees(Rs.),No,No,1.0,"Chinese, price range 1, Gurgaon",recommended,,4.0
+2154.0,Sikkim Fast Food,Chinese,Gurgaon,Sector 15,1.0,2.7,350.0,Indian Rupees(Rs.),No,No,1.0,"Chinese, price range 1, Gurgaon",recommended,,5.0
+7300004.0,Sushi Leblon,Japanese,Rio de Janeiro,Leblon,4.0,4.6,250.0,Brazilian Real(R$),No,No,1.0,"Japanese, price range 4, no location",recommended,,1.0
+310123.0,Fuji Japanese Restaurant,Japanese,New Delhi,Connaught Place,4.0,4.0,2000.0,Indian Rupees(Rs.),Yes,Yes,1.0,"Japanese, price range 4, no location",recommended,,2.0
+6601218.0,New Koto,Japanese,Bras�_lia,Asa Sul,4.0,3.7,200.0,Brazilian Real(R$),No,No,1.0,"Japanese, price range 4, no location",recommended,,3.0
+2710.0,Konomi - Trident Gurgaon,Japanese,Gurgaon,"Trident, Udyog Vihar",4.0,3.5,3000.0,Indian Rupees(Rs.),No,No,1.0,"Japanese, price range 4, no location",recommended,,4.0
+6318506.0,Ooma,"Japanese, Sushi",Mandaluyong City,"SM Megamall, Ortigas, Mandaluyong City",4.0,4.9,1500.0,Botswana Pula(P),No,No,0.7587938198006862,"Japanese, price range 4, no location",recommended,,5.0
+3001321.0,CakeBee,"Bakery, Desserts",Coimbatore,Saibaba Colony,2.0,4.9,350.0,Indian Rupees(Rs.),No,Yes,1.0,"Price range 2, online delivery Yes",recommended,,1.0
+18384115.0,Caterspoint,"Mexican, American, Healthy Food",Gurgaon,DLF Phase 3,2.0,4.9,500.0,Indian Rupees(Rs.),No,Yes,1.0,"Price range 2, online delivery Yes",recommended,,2.0
+51040.0,Truffles,"American, Burger, Cafe",Bangalore,Koramangala 5th Block,2.0,4.7,800.0,Indian Rupees(Rs.),No,Yes,1.0,"Price range 2, online delivery Yes",recommended,,3.0
+101212.0,Tapri Central,"Cafe, Fast Food, Street Food",Jaipur,C Scheme,2.0,4.7,750.0,Indian Rupees(Rs.),No,Yes,1.0,"Price range 2, online delivery Yes",recommended,,4.0
+20747.0,India Restaurant,"Biryani, North Indian, Chinese, Mughlai",Kolkata,Kidderpore,2.0,4.6,800.0,Indian Rupees(Rs.),Yes,Yes,1.0,"Price range 2, online delivery Yes",recommended,,5.0
+,,,,,,,,,,,,Unsupported cuisine,no_match,No restaurants match all supplied filters. Filters were not relaxed.,
